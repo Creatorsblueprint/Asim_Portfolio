@@ -4,6 +4,11 @@ import styles from './Home.module.css';
 import { fadeInUp, staggerContainer, fadeIn } from '../animations';
 import { BRAND_LINKS, GENERAL_INTRO_VIDEO_URL } from '../config/bookingConfig';
 import { HERO_RED_GLASSES_HD } from '../config/mediaAssets';
+import {
+  trackCtaClick,
+  trackIntroVideoOpen,
+  trackOutboundTrustClick
+} from '../utils/analytics';
 
 const getAutoplayUrl = (url) => {
   if (!url) return '';
@@ -32,6 +37,7 @@ const Home = ({ onSelectConsultation }) => {
   }, [introModalOpen]);
 
   const handleBookFromModal = () => {
+    trackCtaClick('intro_modal', 'Book a 1-on-1 Session');
     setIntroModalOpen(false);
     if (onSelectConsultation) {
       onSelectConsultation(null);
@@ -74,7 +80,10 @@ const Home = ({ onSelectConsultation }) => {
               <button
                 type="button"
                 className={styles.primaryCta}
-                onClick={() => scrollToSection('Consultation')}
+                onClick={() => {
+                  trackCtaClick('hero', 'Book 1-on-1 Session');
+                  scrollToSection('Consultation');
+                }}
               >
                 <span>Book 1-on-1 Session</span>
                 <i className="ri-arrow-right-up-line" aria-hidden="true"></i>
@@ -83,7 +92,10 @@ const Home = ({ onSelectConsultation }) => {
               <button
                 type="button"
                 className={styles.videoTriggerBtn}
-                onClick={() => setIntroModalOpen(true)}
+                onClick={() => {
+                  trackIntroVideoOpen('hero');
+                  setIntroModalOpen(true);
+                }}
               >
                 <span className={styles.playPulse} aria-hidden="true">
                   <i className="ri-play-fill"></i>
@@ -106,6 +118,7 @@ const Home = ({ onSelectConsultation }) => {
                   rel="noopener noreferrer"
                   className={styles.socialPill}
                   aria-label="Asim Swati on Instagram"
+                  onClick={() => trackOutboundTrustClick('instagram', '@asimswatii', 'hero')}
                 >
                   <i className="ri-instagram-line" aria-hidden="true"></i>
                   <span>@asimswatii</span>
@@ -116,6 +129,7 @@ const Home = ({ onSelectConsultation }) => {
                   rel="noopener noreferrer"
                   className={styles.socialPill}
                   aria-label="Asim Swati on LinkedIn"
+                  onClick={() => trackOutboundTrustClick('linkedin', 'Asim Swati', 'hero')}
                 >
                   <i className="ri-linkedin-fill" aria-hidden="true"></i>
                   <span>LinkedIn</span>

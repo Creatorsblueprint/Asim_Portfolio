@@ -1,9 +1,15 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { InlineWidget } from 'react-calendly';
+import { InlineWidget, useCalendlyEventListener } from 'react-calendly';
 import styles from './Consultation.module.css';
 import { fadeInUp, staggerContainer } from '../animations';
 import { CONSULTATION_OPTIONS, getDarkCalendlyUrl } from '../config/bookingConfig';
+import {
+  trackSelectConsultationTier,
+  trackCalendlyDateSelected,
+  trackCalendlyBookingCompleted,
+  trackDirectCalendlyClick
+} from '../utils/analytics';
 
 const Consultation = ({ selectedTierId, onSelectTier }) => {
   const [localTierId, setLocalTierId] = useState(null);
@@ -22,7 +28,13 @@ const Consultation = ({ selectedTierId, onSelectTier }) => {
   const activeTier =
     CONSULTATION_OPTIONS.find((opt) => opt.id === activeTierId) || null;
 
+  useCalendlyEventListener({
+    onDateAndTimeSelected: () => trackCalendlyDateSelected(activeTier),
+    onEventScheduled: () => trackCalendlyBookingCompleted(activeTier)
+  });
+
   const handleSelectOption = (option) => {
+    trackSelectConsultationTier(option, 'consultation_card');
     updateTierId(option.id);
     setTimeout(() => {
       if (bookingStudioRef.current) {
@@ -207,7 +219,10 @@ const Consultation = ({ selectedTierId, onSelectTier }) => {
                       className={`${styles.tierPillBtn} ${
                         opt.id === activeTier.id ? styles.tierPillBtnActive : ''
                       }`}
-                      onClick={() => updateTierId(opt.id)}
+                      onClick={() => {
+                        trackSelectConsultationTier(opt, 'studio_switcher');
+                        updateTierId(opt.id);
+                      }}
                     >
                       {opt.title} ({opt.priceFormatted})
                     </button>
@@ -274,6 +289,7 @@ const Consultation = ({ selectedTierId, onSelectTier }) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.directCalendlyLink}
+                      onClick={() => trackDirectCalendlyClick(activeTier)}
                     >
                       <span>Direct Link</span>
                       <i className="ri-external-link-line" aria-hidden="true" />

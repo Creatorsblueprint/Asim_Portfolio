@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './Footer.module.css';
 import { BRAND_LINKS } from '../config/bookingConfig';
+import { trackCtaClick, trackOutboundTrustClick } from '../utils/analytics';
 
 const Footer = ({ setActiveNav, onSelectConsultation }) => {
   const handleNav = (id) => {
@@ -66,6 +67,7 @@ const Footer = ({ setActiveNav, onSelectConsultation }) => {
                   href="#Consultation"
                   onClick={(e) => {
                     e.preventDefault();
+                    trackCtaClick('footer', 'Discovery Call', 'discovery-call');
                     if (onSelectConsultation) onSelectConsultation('discovery-call');
                   }}
                 >
@@ -77,6 +79,7 @@ const Footer = ({ setActiveNav, onSelectConsultation }) => {
                   href="#Consultation"
                   onClick={(e) => {
                     e.preventDefault();
+                    trackCtaClick('footer', 'Business Consultation', 'business-consultation');
                     if (onSelectConsultation) onSelectConsultation('business-consultation');
                   }}
                 >
@@ -92,6 +95,7 @@ const Footer = ({ setActiveNav, onSelectConsultation }) => {
                 rel="noopener noreferrer"
                 className={styles.socialLink}
                 aria-label="Asim Swati on Instagram"
+                onClick={() => trackOutboundTrustClick('instagram', 'Instagram', 'footer')}
               >
                 <i className="ri-instagram-line" aria-hidden="true"></i>
                 <span>Instagram</span>
@@ -102,6 +106,7 @@ const Footer = ({ setActiveNav, onSelectConsultation }) => {
                 rel="noopener noreferrer"
                 className={styles.socialLink}
                 aria-label="Asim Swati on LinkedIn"
+                onClick={() => trackOutboundTrustClick('linkedin', 'LinkedIn', 'footer')}
               >
                 <i className="ri-linkedin-fill" aria-hidden="true"></i>
                 <span>LinkedIn</span>

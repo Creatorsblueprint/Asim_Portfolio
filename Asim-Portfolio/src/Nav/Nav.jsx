@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import styles from './Nav.module.css';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BRAND_LINKS } from '../config/bookingConfig';
+import { trackCtaClick, trackOutboundTrustClick } from '../utils/analytics';
 
 const NAV_ITEMS = [
   { id: 'Home', label: 'Overview', href: '#Home' },
@@ -98,6 +99,7 @@ const Nav = ({ activeNav, setActiveNav, onSelectConsultation }) => {
             className={styles.primaryCta}
             onClick={(e) => {
               e.preventDefault();
+              trackCtaClick('nav', 'Book Consultation');
               handleBookClick();
             }}
           >
@@ -172,7 +174,10 @@ const Nav = ({ activeNav, setActiveNav, onSelectConsultation }) => {
                 <button
                   type="button"
                   className={styles.drawerSessionBtn}
-                  onClick={() => handleBookClick('discovery-call')}
+                  onClick={() => {
+                    trackCtaClick('mobile_drawer', 'Discovery Call', 'discovery-call');
+                    handleBookClick('discovery-call');
+                  }}
                 >
                   <div>
                     <strong>Discovery Call</strong>
@@ -183,7 +188,10 @@ const Nav = ({ activeNav, setActiveNav, onSelectConsultation }) => {
                 <button
                   type="button"
                   className={`${styles.drawerSessionBtn} ${styles.drawerSessionFeatured}`}
-                  onClick={() => handleBookClick('business-consultation')}
+                  onClick={() => {
+                    trackCtaClick('mobile_drawer', 'Business Consultation', 'business-consultation');
+                    handleBookClick('business-consultation');
+                  }}
                 >
                   <div>
                     <strong>Business Consultation</strong>
@@ -200,6 +208,7 @@ const Nav = ({ activeNav, setActiveNav, onSelectConsultation }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Asim Swati on Instagram"
+                    onClick={() => trackOutboundTrustClick('instagram', 'Instagram', 'mobile_drawer')}
                   >
                     <i className="ri-instagram-line" aria-hidden="true"></i>
                     <span>Instagram</span>
@@ -209,6 +218,7 @@ const Nav = ({ activeNav, setActiveNav, onSelectConsultation }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Asim Swati on LinkedIn"
+                    onClick={() => trackOutboundTrustClick('linkedin', 'LinkedIn', 'mobile_drawer')}
                   >
                     <i className="ri-linkedin-fill" aria-hidden="true"></i>
                     <span>LinkedIn</span>

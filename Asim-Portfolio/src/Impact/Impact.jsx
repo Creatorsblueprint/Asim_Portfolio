@@ -4,6 +4,7 @@ import styles from './Impact.module.css';
 import { fadeInUp, staggerContainer } from '../animations';
 import { BRAND_LINKS } from '../config/bookingConfig';
 import { ABOUT_TUXEDO_WATCH_HD } from '../config/mediaAssets';
+import { trackCtaClick, trackOutboundTrustClick } from '../utils/analytics';
 
 const ADVISORY_PILLARS = [
   {
@@ -348,6 +349,9 @@ const Impact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialActionCard}
+                onClick={() =>
+                  trackOutboundTrustClick('instagram', BRAND_LINKS.instagramHandle, 'media_section')
+                }
               >
                 <i className="ri-instagram-line" aria-hidden="true"></i>
                 <div>
@@ -362,6 +366,7 @@ const Impact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialActionCard}
+                onClick={() => trackOutboundTrustClick('linkedin', 'Asim Swati', 'media_section')}
               >
                 <i className="ri-linkedin-fill" aria-hidden="true"></i>
                 <div>
@@ -406,7 +411,13 @@ const Impact = () => {
                     <span className={styles.executivePill}>1,000+ Founders Advised</span>
                     <span className={styles.executivePill}>International Corporate Advisory</span>
                   </div>
-                  <a href="#Consultation" className={styles.executiveCtaLink}>
+                  <a
+                    href="#Consultation"
+                    className={styles.executiveCtaLink}
+                    onClick={() =>
+                      trackCtaClick('executive_spotlight', 'Book a Private Consultation')
+                    }
+                  >
                     <span>Book a Private Consultation</span>
                     <i className="ri-arrow-right-up-line" aria-hidden="true"></i>
                   </a>
@@ -435,6 +446,7 @@ const Impact = () => {
                     rel="noopener noreferrer"
                     className={styles.pressThumbLink}
                     aria-label={item.title}
+                    onClick={() => trackOutboundTrustClick('press', item.title, 'press_cards')}
                   >
                     <img
                       src={item.image}
@@ -455,6 +467,7 @@ const Impact = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.pressLinkBtn}
+                        onClick={() => trackOutboundTrustClick('press', item.title, 'press_cards')}
                       >
                         <span>{item.actionLabel}</span>
                         <i className="ri-arrow-right-up-line" aria-hidden="true"></i>
