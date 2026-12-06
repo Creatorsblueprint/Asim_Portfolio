@@ -119,7 +119,20 @@ const Footer = ({ setActiveNav, onSelectConsultation }) => {
           <p className={styles.copyright}>
             © {new Date().getFullYear()} ASIM SWATI. All rights reserved.
           </p>
-          <span className={styles.domainText}>{BRAND_LINKS.domain}</span>
+          <div className={styles.bottomMeta}>
+            <span className={styles.domainText}>{BRAND_LINKS.domain}</span>
+            <span className={styles.metaSep} aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="https://daydream.ae"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.studioCredit}
+            >
+              Built by Daydream
+            </a>
+          </div>
         </div>
       </div>
     </footer>
