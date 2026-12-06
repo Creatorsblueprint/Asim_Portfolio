@@ -1,4 +1,4 @@
-export const GA_MEASUREMENT_ID = 'G-8LQ50TBRJ3';
+export const GA_MEASUREMENT_ID = 'G-RTTL3NJVBL';
 
 export const trackEvent = (eventName, params = {}) => {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
